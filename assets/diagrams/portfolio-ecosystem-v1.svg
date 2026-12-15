@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="835" viewBox="0 0 620 835" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Portfolio Ecosystem — Architecture Blueprint v1.0</title><desc id="desc">Target architecture with shared CI, GitOps and GCP-native delivery, reliability and security focus, FinOps, and future AI operations. Solid connections include planned core integrations; dashed connections represent future AI integration.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#344256"/></marker><marker id="future" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#8794a6"/></marker></defs>
+<rect width="620" height="835" fill="#ffffff"/>
+<rect x="8" y="101" width="604" height="536" rx="10" fill="#fafcff" stroke="#a7bff0" stroke-width="1.1"/>
+<rect x="39" y="232" width="263" height="326" rx="7" fill="#f7f9fc" stroke="#bbc7d7" stroke-width="1.1"/>
+<rect x="318" y="232" width="263" height="326" rx="7" fill="#f7f9fc" stroke="#bbc7d7" stroke-width="1.1"/>
+<rect x="148" y="91" width="324" height="22" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="0"/>
+<text x="310" y="106" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">CORE ENGINEERING PLATFORMS</text>
+<text x="171" y="250" font-size="13" font-weight="700" fill="#24344a" text-anchor="middle">GITOPS DELIVERY</text>
+<text x="450" y="250" font-size="13" font-weight="700" fill="#24344a" text-anchor="middle">GCP-NATIVE DELIVERY</text>
+<rect x="8" y="688" width="604" height="77" rx="8" fill="#fafbfc" stroke="#a3afc0" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="310" y="706" font-size="12" font-weight="400" fill="#52637a" text-anchor="middle">AI INFRASTRUCTURE &amp; OPERATIONS</text>
+<rect x="127" y="10" width="366" height="61" rx="5" fill="#f3f6fa" stroke="#8498b5" stroke-width="1.2"/>
+<text x="310" y="35" font-size="19" font-weight="700" fill="#24344a" text-anchor="middle">Application Modernization Lab</text>
+<text x="310" y="55" font-size="13" font-weight="400" fill="#24344a" text-anchor="middle">Trail Supply · Microservices Application</text>
+<rect x="127" y="130" width="366" height="58" rx="5" fill="#eaf1ff" stroke="#2563eb" stroke-width="2.1"/>
+<text x="310" y="154" font-size="22" font-weight="700" fill="#24344a" text-anchor="middle">CI Build Platform</text>
+<text x="310" y="174" font-size="13" font-weight="400" fill="#24344a" text-anchor="middle">GitHub Actions · Ephemeral GCE Runners</text>
+<path d="M137 71 V128" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="148" y="84" font-size="11" font-weight="400" fill="#24344a" text-anchor="start">Source code</text>
+<path d="M310 188 V210" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="320" y="201" font-size="11" font-weight="400" fill="#24344a" text-anchor="start">OCI images</text>
+<path d="M310 210 H55 V259 H112 V267" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M310 210 H329 V259 H389 V267" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M493 40 H600 V258 H512 V267" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="592" y="180" font-size="10" font-weight="400" fill="#24344a" text-anchor="middle" transform="rotate(-90 592 180)">Existing native Cloud Build path</text>
+<path d="M233 188 V197 H282 V204" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282 204 Q294 210 282 216" fill="none" stroke="#fafcff" stroke-width="6"/>
+<path d="M282 204 Q294 210 282 216 V355" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="273" y="316" font-size="11" font-weight="400" fill="#24344a" text-anchor="end">Build</text>
+<text x="273" y="330" font-size="11" font-weight="400" fill="#24344a" text-anchor="end">metadata</text>
+<rect x="55" y="269" width="114" height="38" rx="5" fill="#f5f6f8" stroke="#969ca6" stroke-width="1.1"/>
+<text x="112" y="293" font-size="13" font-weight="400" fill="#24344a" text-anchor="middle">Docker Hub</text>
+<path d="M112 307 V355" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="122" y="333" font-size="11" font-weight="400" fill="#24344a" text-anchor="start">Registry verification</text>
+<rect x="55" y="357" width="232" height="49" rx="5" fill="#eaf1ff" stroke="#2563eb" stroke-width="2.1"/>
+<text x="171" y="377" font-size="18" font-weight="700" fill="#24344a" text-anchor="middle">Container Platform</text>
+<text x="171" y="394" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Immutable Release Control</text>
+<path d="M171 406 V444" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="181" y="428" font-size="11" font-weight="400" fill="#24344a" text-anchor="start">Approved release</text>
+<path d="M55 288 H30 V499 H53" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="21" y="399" font-size="10" font-weight="400" fill="#24344a" text-anchor="middle" transform="rotate(-90 21 399)">Digest-pinned image pulls</text>
+<rect x="331" y="269" width="116" height="38" rx="5" fill="#f3f6fa" stroke="#8498b5" stroke-width="1.2"/>
+<text x="389" y="284" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Artifact Intake</text>
+<text x="389" y="299" font-size="10" font-weight="400" fill="#52637a" text-anchor="middle">(planned)</text>
+<rect x="458" y="269" width="108" height="38" rx="5" fill="#f3f6fa" stroke="#8498b5" stroke-width="1.2"/>
+<text x="512" y="284" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Native</text>
+<text x="512" y="299" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Cloud Build</text>
+<path d="M389 307 V318 H450 V324" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M512 307 V318 H450" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="378" y="326" width="144" height="25" rx="5" fill="#f5f6f8" stroke="#969ca6" stroke-width="1.1"/>
+<text x="450" y="343" font-size="13" font-weight="400" fill="#24344a" text-anchor="middle">Artifact Registry</text>
+<path d="M450 351 V355" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="347" y="357" width="206" height="49" rx="5" fill="#f3f6fa" stroke="#8498b5" stroke-width="1.2"/>
+<text x="450" y="377" font-size="13" font-weight="400" fill="#24344a" text-anchor="middle">Independent Verification</text>
+<text x="450" y="394" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">&amp; KMS Attestation</text>
+<path d="M450 406 V444" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="55" y="446" width="232" height="101" rx="5" fill="#e5edff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="171" y="466" font-size="20" font-weight="700" fill="#24344a" text-anchor="middle">SRE Platform</text>
+<text x="171" y="485" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">Reliability &amp; SRE</text>
+<path d="M69 493 H273" stroke="#b9c9e3" stroke-width="1"/>
+<text x="171" y="507" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">SLOs · Error Budgets</text>
+<text x="171" y="522" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Progressive Delivery · Argo CD</text>
+<text x="171" y="537" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Incident Management · GKE</text>
+<rect x="334" y="446" width="232" height="101" rx="5" fill="#e5edff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="450" y="466" font-size="16.5" font-weight="700" fill="#24344a" text-anchor="middle">Secure Delivery Platform</text>
+<text x="450" y="485" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">Security &amp; Trust</text>
+<path d="M348 493 H552" stroke="#b9c9e3" stroke-width="1"/>
+<text x="450" y="507" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Trusted Artifacts · Cloud KMS</text>
+<text x="450" y="522" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Binary Authorization</text>
+<text x="450" y="537" font-size="12" font-weight="400" fill="#24344a" text-anchor="middle">Cloud Deploy · GKE</text>
+<rect x="127" y="573" width="366" height="50" rx="5" fill="#eaf1ff" stroke="#2563eb" stroke-width="2.1"/>
+<text x="310" y="594" font-size="19" font-weight="700" fill="#24344a" text-anchor="middle">FinOps Assessment Platform</text>
+<text x="310" y="611" font-size="13" font-weight="400" fill="#24344a" text-anchor="middle">Cloud Cost Assessment &amp; Optimization</text>
+<path d="M310 637 V655 H158 V720" fill="none" stroke="#8794a6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#future)"/>
+<text x="320" y="653" font-size="12" font-weight="400" fill="#24344a" text-anchor="start">Future Governed Operations</text>
+<rect x="22" y="722" width="272" height="32" rx="5" fill="#f3f6fa" stroke="#8498b5" stroke-width="1.2"/>
+<text x="158" y="743" font-size="16" font-weight="700" fill="#24344a" text-anchor="middle">AI Operations Platform</text>
+<rect x="410" y="722" width="186" height="32" rx="5" fill="#f3f6fa" stroke="#8498b5" stroke-width="1.2"/>
+<text x="503" y="743" font-size="16" font-weight="700" fill="#24344a" text-anchor="middle">AI Agent Host</text>
+<path d="M410 738 H296" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="352" y="730" font-size="11" font-weight="400" fill="#24344a" text-anchor="middle">Foundation</text>
+<path d="M22 786 H66" fill="none" stroke="#344256" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76" y="790" font-size="12" font-weight="400" fill="#24344a" text-anchor="start">Core architectural relationships</text>
+<path d="M329 786 H373" fill="none" stroke="#8794a6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="383" y="790" font-size="12" font-weight="400" fill="#24344a" text-anchor="start">Future AI integration</text>
+<text x="310" y="816" font-size="12" font-weight="400" fill="#52637a" text-anchor="middle">Target architecture — includes established capabilities and planned integrations.</text>
+</svg>

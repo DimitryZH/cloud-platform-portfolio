@@ -1,222 +1,191 @@
 # Dmitry Zhuravlev
 
-## Cloud DevOps, Platform Engineering & AI Infrastructure Portfolio
+## Cloud DevOps, SRE, Platform Engineering & AI Infrastructure Portfolio
 
-Production-grade cloud platforms, AI infrastructure, reliability-focused systems, and secure delivery solutions built around operational challenges.
+An ecosystem of cloud engineering platforms focused on reliability, secure software delivery, reusable CI infrastructure, container release governance, observability, and cloud cost optimization. Implemented primarily on Google Cloud, the projects demonstrate independent engineering capabilities through practical implementations, documented validation, and operational evidence. AI infrastructure and governed AI-assisted operations extend this foundation.
 
-### GitHub Developer Program Member
+**GitHub Developer Program Member**
 
-Recognized as a developer building integrations, automation, and tooling on the GitHub platform.
+**Focus Areas:** Platform Engineering · SRE · DevSecOps · Google Cloud · Kubernetes · CI/CD · GitOps · Observability · FinOps · Infrastructure as Code · AI Infrastructure
 
-**Focus Areas:** AI Infrastructure • Distributed Agent Systems • DevSecOps • Platform Engineering • SRE • Cloud Architecture • Kubernetes • CI/CD • FinOps • Infrastructure as Code • Observability • Automation
+## Portfolio Architecture
 
----
+![Portfolio Ecosystem — Architecture Blueprint v1.0](assets/diagrams/portfolio-ecosystem-v1.svg)
 
-# Featured Platform Projects
+The blueprint presents the target architecture of the portfolio, with a shared CI layer and two complementary delivery approaches: GitOps-based delivery focused on reliability and GCP-native delivery focused on security and trust. Trail Supply is the intended common reference workload.
 
-## 1. AI Infrastructure & Operations Platform
 
-### [AI Operations Platform](https://github.com/DimitryZH/ai-operations-platform)
+## Platform Engineering Approach
 
-GCP-first AI-native operations control plane for governed DevOps, SRE, Platform Engineering, FinOps, security, and cloud operations workflows.
+The platforms in this portfolio are designed around reusable engineering capabilities rather than individual application deployments. They separate application-specific logic from shared infrastructure, automation, governance, and operational controls through explicit interfaces and well-defined system boundaries.
 
-**Core Components:**
+Each platform is designed to evolve independently while supporting different workloads, environments, or engineering workflows. Reference workloads exercise these capabilities without defining the boundaries of the platforms themselves.
 
-- Python control plane — durable task, attempt, review, and execution workflow management  
-- PostgreSQL — persistent operational state independent of agent sessions  
-- Executor adapters — replaceable agent and automation backends behind capability boundaries  
-- Capability verification — validates executor capabilities before active attempts  
-- Human review — explicit approval gates for governed operational actions  
-- GCP Stateful Agent Runtime — persistent private runtime foundation for AI agents  
-- Secret Manager & IAP — protected secrets and operator access  
-- GitHub — repository workflows, validation evidence, and auditable engineering changes  
+## Core Engineering Platforms
 
-**What this project delivers:**
+### 1. [SRE Platform](https://github.com/DimitryZH/sre-platform)
 
-- Durable orchestration independent of individual AI agent sessions  
-- Governed execution with explicit human approval boundaries  
-- Replaceable executors instead of dependency on a single agent framework  
-- Capability-aware dispatch and controlled retry workflows  
-- Foundation for coordinated AI-assisted operations across SRE, CI/CD, FinOps, security, and cloud platforms  
+*Reliability Engineering & SLO-Driven Progressive Delivery*
 
----
+A GitOps-based Kubernetes platform focused on service reliability, error-budget governance, progressive delivery, and incident response. Release decisions are driven by service-level signals rather than infrastructure metrics alone.
 
-## 2. Continuous Integration Build Platform
+**Platform Capability:** Reusable reliability controls for Kubernetes workloads through GitOps, SLO-based release governance, progressive delivery, and incident management.
 
-### [CI Build Platform](https://github.com/DimitryZH/ci-build-platform)
+**Core Stack:** GKE · Argo CD · Argo Rollouts · Helm · Prometheus · Grafana · k6 · PagerDuty · Terraform
 
-GCP-based CI platform for on-demand ephemeral self-hosted GitHub Actions runners with a Cloud Run controller and Terraform-managed GCE infrastructure.
+**Engineering Outcomes:**
 
-**Core Components:**
+- Validated SLO-driven canary promotion and automated abort at 10% and 50% traffic gates.
+- Multi-window burn-rate evaluation, error-budget monitoring, and deterministic failure testing.
+- Recorded recovery from failed rollouts and PagerDuty incident lifecycle.
 
-- GitHub Actions — runner request and CI workflow orchestration  
-- GitHub REST API — short-lived runner registration tokens  
-- Cloud Run — controller for authenticated provisioning requests  
-- Terraform — GCE runner infrastructure provisioning and management  
-- Compute Engine — hosts the self-hosted runner  
-- Docker / Docker Hub — container image build and publishing  
+[Architecture](https://github.com/DimitryZH/sre-platform/blob/main/docs/architecture.md) · [Rollout Case Study](https://github.com/DimitryZH/sre-platform/blob/main/docs/case-study/slo_rollout_demo.md) · [Validation History](https://github.com/DimitryZH/sre-platform/blob/main/docs/validation-history.md)
 
-**What this project delivers:**
+### 2. [Secure Delivery Platform](https://github.com/DimitryZH/secure-delivery-platform)
 
-- On-demand self-hosted runner provisioning  
-- Ephemeral GitHub runner registration  
-- Isolated CI execution on GCE  
-- Automated VM shutdown after workload completion  
-- Historical end-to-end workflow validation  
+*Trusted Software Supply Chain & Controlled Cloud Delivery*
 
----
+A GCP-native delivery platform that connects immutable artifacts, independent verification, separate signing, policy-enforced admission, and controlled deployment across Kubernetes environments.
 
-## 3. SRE & Reliability Engineering Platform
+**Platform Capability:** A reusable trusted delivery architecture that separates artifact production, verification, signing, admission control, and environment promotion.
 
-### [SLO-Driven Progressive Delivery Platform](https://github.com/DimitryZH/sre-platform)
+**Core Stack:** Cloud Build · Artifact Registry · Cloud KMS · Binary Authorization · Cloud Deploy · GKE · OpenTelemetry · Cloud Monitoring · Terraform
 
-GitOps-based SRE platform implementing SLO- and error budget–driven release governance with validated canary promotion, automated abort, and recovery workflows on GKE.
+**Engineering Outcomes:**
 
-**Core Components:**
+- Digest-bound attestations and enforced admission through Binary Authorization, with separated build, signing, and deployment authority.
+- Recorded Dev → Stage → Prod promotion of one trusted microservices release without rebuilding its images.
+- Validated application traces, metrics, and correlated logs, alongside a successful native Cloud Deploy rollback after a failed staging deployment.
 
-- Kubernetes (GKE) — multi-environment runtime for SLO-governed application delivery  
-- Argo CD — GitOps control plane for declarative application deployment  
-- Argo Rollouts — canary delivery with SLO-based analysis gates at 10% and 50%  
-- Prometheus — multi-window SLO, error-ratio, and burn-rate evaluation  
-- Grafana — visualization of SLOs, error budgets, rollout health, and decision signals  
-- k6 — deterministic baseline and failure traffic for validating rollout decisions  
-- Helm — reusable application and platform configuration  
-- Terraform — modular provisioning of GKE and supporting infrastructure  
+[Architecture](https://github.com/DimitryZH/secure-delivery-platform/blob/main/docs/architecture/overview.md) · [Release v0.3.0](https://github.com/DimitryZH/secure-delivery-platform/releases/tag/v0.3.0) · [Rollback Evidence](https://github.com/DimitryZH/secure-delivery-platform/blob/main/docs/native-rollback-acceptance.md)
 
-**What this project delivers:**
+### 3. [CI Build Platform](https://github.com/DimitryZH/ci-build-platform)
 
-- SLO-gated progressive delivery  
-- Automated canary promotion or abort based on service-level signals  
-- Multi-window burn-rate and error-budget evaluation  
-- Deterministic failure injection and rollout validation  
-- Operational recovery from failed releases  
+*On-Demand CI Infrastructure & Ephemeral Build Runners*
 
----
+A Google Cloud-based CI platform that provisions ephemeral self-hosted GitHub Actions runners on Compute Engine through a Cloud Run controller, separating build execution from application deployment and runtime operations.
 
-## 4. Secure Delivery Platform
+**Platform Capability:** Shared, on-demand build infrastructure designed to execute CI workloads independently of application source ownership and downstream deployment systems.
 
-### [GCP Secure Delivery Platform](https://github.com/DimitryZH/gcp-secure-delivery-platform)
+**Core Stack:** GitHub Actions · GitHub REST API · Cloud Run · Compute Engine · Terraform · Docker · Buildx · Docker Hub
 
-Secure cloud-native delivery platform focused on trusted builds, policy enforcement, and Kubernetes-native deployment controls.
+**Engineering Outcomes:**
 
-**Core Components:**
+- Historically validated runner provisioning, ephemeral registration, container build, and publication workflows.
+- An implemented external-source build interface using pinned application revisions, explicit component selection, and verified image identity checks.
+- Structured build-result metadata for downstream release composition; live acceptance of the new microservices build path remains pending.
 
-- Cloud Build — reproducible and isolated build pipeline for trusted artifact creation  
-- Artifact Registry — immutable artifact storage with controlled access  
-- Binary Authorization — policy-based deployment validation ensuring only trusted images are deployed  
-- Cloud Deploy — progressive delivery with controlled rollout strategies  
-- Kubernetes (GKE) — controlled runtime environment with enforced deployment policies  
-- Secret Manager — centralized secret storage with secure injection into workloads  
-- Terraform — standardized infrastructure provisioning using reusable and customized Google Cloud modules  
-- Cloud Logging & Monitoring — audit trail, deployment visibility, and operational signals  
+[GitHub Integration](https://github.com/DimitryZH/ci-build-platform/blob/main/docs/github-integration.md) · [Validation Evidence](https://github.com/DimitryZH/ci-build-platform/blob/main/docs/github-integration-validation.md) · [Microservices Build Interface](https://github.com/DimitryZH/ci-build-platform/blob/main/docs/online-shop-builds.md)
 
-**What this project delivers:**
+### 4. [Container Platform](https://github.com/DimitryZH/container-platform)
 
-- Controlled software delivery pipeline with integrated policy validation  
-- Deployment verification and enforcement mechanisms  
-- Trusted artifact lifecycle from build to runtime  
-- Security integrated into the delivery workflow  
+*Immutable Container Releases & Release Governance*
 
----
+A release-control platform that defines complete application releases from independently built OCI images, separates image distribution from release decisions, and prepares validated release definitions for downstream deployment.
 
-## 5. Enterprise Cloud Migration
+**Platform Capability:** A standardized release-control layer that composes independently built container images into immutable, validated, and reviewable application releases.
 
-### [Enterprise App Migration to Cloud](https://github.com/DimitryZH/app-migration)
+**Core Stack:** Python · OCI Images · Docker Hub · JSON Schema · Docker Compose · GitHub Actions
 
-Migration and modernization project focused on architecture, delivery automation, and cloud operating models.
+**Engineering Outcomes:**
 
-**Core Components:**
+- Versioned release contracts, digest-pinned image inventories, and deterministic release-policy validation.
+- Registry metadata verification, pull-request checks, and generated Compose configurations.
+- A recorded hosted smoke test of a 12-component application profile.
 
-**Compute & Runtime**
+[Architecture](https://github.com/DimitryZH/container-platform/blob/main/docs/architecture.md) · [Release Contract](https://github.com/DimitryZH/container-platform/blob/main/docs/release-contract.md) · [Hosted Smoke Evidence](https://github.com/DimitryZH/container-platform/actions/runs/40046455406)
 
-- Compute Engine + Managed Instance Groups — scalable and resilient application hosting layer  
-- Cloud Run — containerized services for flexible workload execution  
+### 5. [FinOps Assessment Platform](https://github.com/DimitryZH/finops-assessment-platform)
 
-**Networking**
+*Cloud Cost Intelligence & Resource Optimization*
 
-- Custom VPC with private subnets — isolated network environment  
-- No public IPs on instances — reduced attack surface  
-- Cloud NAT — controlled outbound connectivity  
-- HTTPS Load Balancer — secure entry point with TLS termination  
+A read-only Google Cloud assessment platform that transforms resource and utilization data into evidence-backed optimization findings, quantified savings estimates, and stakeholder-ready reports.
 
-**Identity & Access**
+**Platform Capability:** A reusable assessment engine for applying consistent resource discovery, cost evaluation, and optimization rules across multiple cloud projects.
 
-- Dedicated service accounts — workload-level identity isolation  
-- Granular IAM roles — least-privilege access to Firestore and Cloud Storage  
+**Core Stack:** Python · Google Cloud APIs · Deterministic Evaluation Rules · Reporting · Cloud Run and Terraform architecture
 
-**Data & Storage**
+**Engineering Outcomes:**
 
-- Firestore (Datastore mode) — managed NoSQL database  
-- Cloud Storage — object storage for application data  
+- Multi-project assessment with structured discovery, normalization, evaluation, and reporting.
+- A portfolio sample covering four projects and nine findings, with $1,868 in estimated potential monthly savings.
+- A recorded benchmark covering six findings across two projects with no false positives or false negatives in that benchmark set.
 
-**Infrastructure & Delivery**
+[Architecture](https://github.com/DimitryZH/finops-assessment-platform/blob/main/docs/architecture/architecture.md) · [Sample Report](https://github.com/DimitryZH/finops-assessment-platform/blob/main/docs/sample/sample_assessment_report.md) · [Validation Summary](https://github.com/DimitryZH/finops-assessment-platform/blob/main/docs/validation/validation_summary.md)
 
-- Terraform — infrastructure as code with reproducible environments  
-- GitHub Actions — automated build and deployment workflows  
+Selected architecture, validation, and implementation material is public; protected commercial logic remains separate. The [Cloud Optimization Engine](https://github.com/DimitryZH/cloud-optimization-engine) is the earlier open-source foundation.
 
-**What this project delivers:**
+## Application Engineering
 
-- Migration from traditional infrastructure to cloud-native architecture  
-- Private networking model with controlled access patterns  
-- Integration of infrastructure, identity, and application delivery  
-- Multi-layer system design across compute, networking, and CI/CD  
+### 6. [Application Modernization Lab](https://github.com/DimitryZH/application-modernization-lab)
 
----
+*Cloud-Native Application Modernization & Observability*
 
-## 6. FinOps & Cloud Cost Assessment
+A laboratory for cloud-native application modernization, portable build and runtime contracts, and application-level observability. Trail Supply, an instrumented polyglot microservices application, serves as the reference workload for the portfolio’s target architecture.
 
-### [FinOps Assessment Platform](https://github.com/DimitryZH/finops-assessment-platform)
+**Engineering Capability:** Repeatable application modernization experiments and portable reference workloads with explicit build, runtime, and observability contracts.
 
-Advanced cloud assessment platform for identifying waste, evaluating optimization opportunities, and producing structured FinOps findings across Google Cloud environments.
+**Core Stack:** OpenTelemetry · OTLP · W3C Trace Context · gRPC · Docker · Docker Compose · Kubernetes · .NET Aspire
 
-**Core Components:**
+**Engineering Outcomes:**
 
-- Python — modular assessment engine separating resource discovery, normalization, evaluation, and reporting  
-- Google Cloud APIs — structured discovery of projects, resources, utilization signals, and billing-relevant metadata  
-- Cloud Run — stateless execution layer for repeatable assessment workloads  
-- Cloud Scheduler — scheduled assessment cycles for recurring cost visibility  
-- Terraform — modular provisioning of assessment infrastructure and supporting cloud resources  
-- Reporting pipeline — structured transformation of collected facts into findings and recommendations  
+- Manual OpenTelemetry instrumentation across eleven source components, including distributed tracing, application metrics, and trace-correlated logging.
+- Explicit per-component build inputs, portable runtime requirements, and source-build validation.
+- Documented Docker Compose-to-.NET Aspire migration experiments and an accepted Trail Supply storefront foundation.
 
-**What this project delivers:**
+[Trail Supply](https://github.com/DimitryZH/application-modernization-lab/tree/main/workloads/trail-supply) · [Telemetry](https://github.com/DimitryZH/application-modernization-lab/blob/main/workloads/trail-supply/docs/TELEMETRY.md) · [Modernization Experiments](https://github.com/DimitryZH/application-modernization-lab/tree/main/experiments)
 
-- Multi-project cloud cost and resource assessment  
-- Deterministic fact-to-finding evaluation workflow  
-- Prioritized optimization recommendations with supporting evidence  
-- Repeatable assessment structure suitable for client delivery and governance reviews  
+## AI Infrastructure & Operations
 
-**Open-source note:**  
-Selected components, architecture documentation, and implementation patterns are published publicly while protected commercial logic remains separate. The earlier [Cloud Optimization Engine](https://github.com/DimitryZH/cloud-optimization-engine) represents the open-source foundation from which this platform evolved.
+### 7. [AI Operations Platform](https://github.com/DimitryZH/ai-operations-platform)
 
----
+*Governed AI-Assisted Engineering & Cloud Operations*
 
-## Engineering Approach
+A GCP-first AI operations control-plane initiative designed to separate durable operational state, executor capabilities, validation, and human approval from individual AI agent sessions.
 
-All flagship projects follow consistent engineering principles:
+**Platform Capability:** An extensible control-plane foundation designed to coordinate replaceable AI executors, durable operational workflows, and human-governed actions across engineering domains.
 
-- Architecture-first design with clear system boundaries and responsibilities  
-- Integrated security controls across identity, infrastructure, AI agents, and delivery workflows  
-- Cost-aware infrastructure decisions and resource modeling  
-- Structured documentation covering architecture, deployment, security, operations, and cost analysis  
-- Troubleshooting guides and operational scenarios captured as part of implementation  
-- Modular infrastructure and reusable configuration patterns  
-- Infrastructure as Code as the default provisioning model  
+**Core Stack:** Python · Google Cloud · Terraform · Compute Engine · Secret Manager · IAP · GitHub
 
----
+**Engineering Outcomes:**
+
+- A private stateful agent runtime and context lifecycle foundation.
+- An accepted architecture decision defining replaceable executors, capability verification, and explicit approval boundaries.
+- A validated governed application-modernization experiment with independent defect detection and human-controlled review.
+
+Cross-platform incident investigation, remediation, and operational executor integration remain future development scope.
+
+[Architecture](https://github.com/DimitryZH/ai-operations-platform/blob/main/docs/architecture.md) · [Orchestration ADR](https://github.com/DimitryZH/ai-operations-platform/blob/main/docs/adr/0001-primary-orchestrator-foundation.md) · [Modernization Case Study](https://github.com/DimitryZH/ai-operations-platform/blob/main/docs/case-studies/experiment-06-online-boutique-compose-to-aspire.md)
+
+### 8. [AI Agent Host](https://github.com/DimitryZH/ai-agent-host)
+
+*Self-Hosted AI Agent Runtime Infrastructure*
+
+An operator-controlled cloud infrastructure foundation for hosting and evaluating self-managed AI agent runtimes, focused on private access, durable state, runtime isolation, security, observability, and recovery. The project explores reusable hosting patterns without committing to a single agent framework.
+
+**Infrastructure Capability:** A reusable infrastructure foundation for hosting self-managed AI agent runtimes with private access, persistent state, security controls, and operational recovery.
+
+**Core Stack:** Compute Engine · Stateful MIG · Cloud Run · Docker · Persistent Disk · IAP · Secret Manager · Terraform · systemd · Cloud Monitoring
+
+**Engineering Outcomes:**
+
+- Validated Cloud Run proof of concept and a stateful VM runtime with private access and preserved persistent state.
+- Recorded restart, instance-recreation, and isolated snapshot-restore validation.
+- Read-only GitHub access, status-only Telegram operations, and recurring service-state monitoring within explicit capability boundaries.
+
+[Architecture](https://github.com/DimitryZH/ai-agent-host/blob/main/docs/architecture.md) · [Stateful VM Runtime](https://github.com/DimitryZH/ai-agent-host/tree/main/gcp/openclaw_stateful_vm) · [AI Operations Handoff](https://github.com/DimitryZH/ai-agent-host/blob/main/docs/project-transition-to-ai-operations-platform.md)
+
+## Engineering Principles
+
+- **Clear system boundaries:** independent ownership, explicit interfaces, and separation of concerns.
+- **Reusable infrastructure and automation:** modular Infrastructure as Code and repeatable engineering workflows.
+- **Security and governance:** least-privilege access, immutable artifact identities, and explicit authorization boundaries.
+- **Reliability and observability:** measurable service behavior, controlled failure testing, and documented recovery.
+- **Evidence-driven engineering:** validation records, architectural decisions, and transparent implementation limitations.
+- **Cost awareness:** resource-conscious infrastructure and deliberate operational trade-offs.
+
+The portfolio consists of engineering reference implementations, not continuously operated production services. Validation results apply to their documented revisions, environments, and execution conditions.
 
 ## Supporting Work
 
-### [Cloud DevOps Toolkit](https://github.com/DimitryZH/cloud-devops-toolkit)
-
-A curated collection of supporting implementations, AI infrastructure projects, experiments, and reusable engineering patterns complementing the flagship platform projects.
-
-Includes:
-
-- AI infrastructure and distributed agent systems  
-- CI/CD implementations (GitHub Actions, Cloud Build, Jenkins)  
-- Multi-cloud infrastructure examples (AWS, Azure, GCP)  
-- Kubernetes patterns (Ingress, Istio, Kustomize, OpenShift)  
-- GitOps workflows (Argo CD, Helm)  
-- Observability setups (OpenTelemetry, Prometheus, Grafana, Datadog)  
-- Infrastructure modules (Terraform, Ansible)  
-- Automation scripts (Python, Bash)  
+[Cloud DevOps Toolkit](https://github.com/DimitryZH/cloud-devops-toolkit) collects supporting implementations, infrastructure modules, automation scripts, and technical experiments that complement the featured platforms. It covers cloud infrastructure, CI/CD, Kubernetes, GitOps, observability, and automation.

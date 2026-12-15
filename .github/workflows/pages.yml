@@ -17,6 +17,9 @@ concurrency:
 jobs:
    build:
       runs-on: ubuntu-latest
+      environment:
+         name: github-pages
+         url: ${{ steps.deployment.outputs.page_url }}
 
       steps:
          - name: Checkout repository
@@ -31,11 +34,19 @@ jobs:
            run: pip install markdown
 
          - name: Generate HTML from README
-           run: python generate_html.py
+           run: |
+              export BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+              python generate_html.py
            env:
+              OUTPUT_PATH: ${{ runner.temp }}/portfolio-site/index.html
               COMMIT_SHA: ${{ github.sha }}
-              BUILD_DATE: ${{ github.event.head_commit.timestamp }}
               REPO_URL: https://github.com/${{ github.repository }}
+
+         - name: Prepare public assets
+           run: |
+              mkdir -p "$RUNNER_TEMP/portfolio-site/assets/diagrams"
+              cp assets/portfolio_pages_banner.png "$RUNNER_TEMP/portfolio-site/assets/"
+              cp assets/diagrams/portfolio-ecosystem-v1.svg "$RUNNER_TEMP/portfolio-site/assets/diagrams/"
 
          - name: Setup Pages
            uses: actions/configure-pages@v5
@@ -43,7 +54,8 @@ jobs:
          - name: Upload Pages artifact
            uses: actions/upload-pages-artifact@v3
            with:
-              path: .
+              path: ${{ runner.temp }}/portfolio-site
 
          - name: Deploy to GitHub Pages
+           id: deployment
            uses: actions/deploy-pages@v4
